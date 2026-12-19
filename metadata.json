@@ -1,0 +1,6 @@
+{
+  "name": "Delhi Chaat",
+  "description": "Authentic Delhi Chaat mobile PWA storefront with live menu, GPS delivery checkout, UPI & Cash payments, order tracking, reviews, and owner panel.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

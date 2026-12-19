@@ -1,0 +1,104 @@
+{
+  "entities": {
+    "ShopSettings": {
+      "title": "ShopSettings",
+      "description": "Live storefront configuration and status for Delhi Chaat.",
+      "type": "object",
+      "properties": {
+        "shopName": { "type": "string", "maxLength": 120 },
+        "isOpen": { "type": "boolean" },
+        "tagline": { "type": "string", "maxLength": 240 },
+        "notice": { "type": "string", "maxLength": 240 },
+        "openHours": { "type": "string", "maxLength": 120 },
+        "address": { "type": "string", "maxLength": 300 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "upiId": { "type": "string", "maxLength": 120 },
+        "upiName": { "type": "string", "maxLength": 120 },
+        "deliveryFee": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["shopName", "isOpen"]
+    },
+    "MenuItem": {
+      "title": "MenuItem",
+      "description": "A dish or beverage offered on the Delhi Chaat menu.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "maxLength": 120 },
+        "price": { "type": "number" },
+        "description": { "type": "string", "maxLength": 320 },
+        "category": { "type": "string", "maxLength": 60 },
+        "isAvailable": { "type": "boolean" },
+        "isVeg": { "type": "boolean" },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "sortOrder": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "price", "isAvailable"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer order with GPS location, payment status, and order items.",
+      "type": "object",
+      "properties": {
+        "customerId": { "type": "string", "maxLength": 128 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "customerName": { "type": "string", "maxLength": 120 },
+        "customerEmail": { "type": "string", "maxLength": 160 },
+        "customerPhone": { "type": "string", "maxLength": 30 },
+        "customerLat": { "type": "number" },
+        "customerLng": { "type": "number" },
+        "customerAddress": { "type": "string", "maxLength": 400 },
+        "items": { "type": "array" },
+        "totalAmount": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["Cash", "UPI"] },
+        "paymentStatus": {
+          "type": "string",
+          "enum": ["pending", "pending_verification", "verified", "rejected"]
+        },
+        "upiTransactionId": { "type": "string", "maxLength": 80 },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "confirmed", "preparing", "out_for_delivery", "delivered", "cancelled"]
+        },
+        "notes": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["customerId", "customerAddress", "items", "totalAmount", "paymentMethod", "paymentStatus", "status"]
+    },
+    "Feedback": {
+      "title": "Feedback",
+      "description": "Customer 1 to 5 star review and comment.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128 },
+        "customerName": { "type": "string", "maxLength": 120 },
+        "customerEmail": { "type": "string", "maxLength": 160 },
+        "rating": { "type": "number" },
+        "comment": { "type": "string", "maxLength": 600 },
+        "orderId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "customerName", "rating", "comment"]
+    }
+  },
+  "firestore": {
+    "/shop_settings/{shopId}": {
+      "schema": { "$ref": "#/entities/ShopSettings" },
+      "description": "Storefront configuration document (delhi_chaat)."
+    },
+    "/menu_items/{itemId}": {
+      "schema": { "$ref": "#/entities/MenuItem" },
+      "description": "Delhi Chaat menu catalog."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer orders with GPS delivery location and Cash/UPI payment details."
+    },
+    "/feedbacks/{feedbackId}": {
+      "schema": { "$ref": "#/entities/Feedback" },
+      "description": "Customer 1-5 star reviews."
+    }
+  }
+}
